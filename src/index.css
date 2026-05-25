@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Immersive UI slate, neon blue, and rich amber configuration */
+  --color-gold-50: #fefcf0;
+  --color-gold-100: #fef5cc;
+  --color-gold-200: #fde899;
+  --color-gold-300: #fbd45d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+  
+  --color-luxury-navy: #020617;
+  --color-luxury-card: #0b1329;
+  --color-luxury-border: rgba(255, 255, 255, 0.08);
+  --color-luxury-blue: #3b82f6;
+  --color-luxury-gold: #fbbf24;
+}
+
+/* Custom interactive animations and smooth behaviors */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-luxury-navy);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Luxury card glassmorphism effect matching Immersive UI */
+.luxury-glass {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.6) 0%, rgba(2, 6, 23, 0.9) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.luxury-glass-blue {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(2, 6, 23, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+/* Gold glowing button dynamic effect updated to glass neon */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gold-glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Dynamic premium action breathing animation to drive visual prominence */
+@keyframes premium-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.45), 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.premium-pulse-btn {
+  animation: premium-pulse 2.8s infinite ease-in-out;
+}
+
+/* Premium Ultra-Unique Interactive Button styling */
+.premium-unique-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #06b6d4 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.premium-unique-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  animation: button-shimmer-sweep 3.5s infinite ease-in-out;
+}
+
+@keyframes button-shimmer-sweep {
+  0% {
+    left: -150%;
+  }
+  30% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+.premium-unique-btn:hover {
+  transform: translateY(-2.5px) scale(1.02);
+  background: linear-gradient(135deg, #047857 0%, #059669 45%, #0891b2 100%);
+  box-shadow: 0 16px 40px rgba(16, 185, 129, 0.5), 0 0 25px rgba(6, 182, 212, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.premium-unique-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Immersive UI Gradient custom text modifier */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #60a5fa 0%, #ffffff 50%, #fde047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium micro-dots mesh overlay */
+.mesh-bg {
+  background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
